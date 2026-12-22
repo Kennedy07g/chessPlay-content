@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "intermediate-1",
+      "title": "Intermediate Tactics I",
+      "level": "Intermediate",
+      "description": "Three foundational tactical lessons covering pins, forks, and back-rank mistakes.",
+      "file": "packs/intermediate-1.json",
+      "lessonCount": 3,
+      "lessons": [
+        {
+          "id": "pins",
+          "title": "Absolute & Relative Pins",
+          "summary": "Learn how to immobilize defenders against a king or queen and pile pressure onto the pinned piece."
+        },
+        {
+          "id": "forks",
+          "title": "Deadly Knight, Pawn & Queen Forks",
+          "summary": "Spot double attacks where one piece threatens two targets at once, forcing material gain."
+        },
+        {
+          "id": "back-rank-mistakes",
+          "title": "Back-Rank Mistakes & Deflection",
+          "summary": "Recognize trapped kings behind unmoved castling pawns and punish overloaded back-rank defenders."
+        }
+      ],
+      "size": 13257,
+      "sha256": "be51efb19ed76a43a666eada65ba5e759077335544b6658a420fcc76dc38cc16"
+    }
+  ]
+}

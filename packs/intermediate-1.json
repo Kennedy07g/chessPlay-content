@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "id": "intermediate-1",
+  "title": "Intermediate Tactics I",
+  "level": "Intermediate",
+  "description": "Three foundational tactical lessons covering pins, forks, and back-rank mistakes.",
+  "lessons": [
+    {
+      "id": "pins",
+      "title": "Absolute & Relative Pins",
+      "summary": "Learn how to immobilize defenders against a king or queen and pile pressure onto the pinned piece.",
+      "watch": {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "moves": [
+          {
+            "move": "Bb5",
+            "coach": "White pins the c6 knight to the black king—an absolute pin because the knight cannot legally move."
+          },
+          {
+            "move": "d6",
+            "coach": "Black reinforces e5 while the knight remains frozen on c6."
+          },
+          {
+            "move": "d4",
+            "coach": "White strikes in the center immediately because the pinned knight cannot challenge d4 freely."
+          },
+          {
+            "move": "Bd7",
+            "coach": "Black unpins by stepping the bishop between the knight and the king."
+          },
+          {
+            "move": "Nc3",
+            "coach": "With the pin broken, White develops naturally and holds a comfortable central edge."
+          }
+        ]
+      },
+      "try": [
+        {
+          "fen": "4k3/pp1r1ppp/8/8/8/3B4/PP3PPP/6K1 w - - 0 1",
+          "prompt": "White to move. Create an absolute pin to win the rook.",
+          "solution": ["Bb5"],
+          "hint": "Look at the diagonal running from b5 through d7 straight to Black's king on e8.",
+          "wrongMoves": {
+            "Bf5": "That attacks the rook, but the rook simply steps away to d8 or e7.",
+            "Bc4": "Controlling the c4-f7 diagonal looks active, but it misses the pin on the d7 rook."
+          }
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2NP4/PPP2PPP/R2QK1NR w KQkq - 0 6",
+          "prompt": "White to move. Pile pressure onto Black's pinned f6 knight.",
+          "solution": ["Nd5"],
+          "hint": "Attack the pinned f6 knight a second time with your c3 knight.",
+          "wrongMoves": {
+            "Bxf6": "Taking right away lets Black recapture with the queen and break the pin cleanly.",
+            "Nf3": "Developing is solid, but it misses the immediate chance to exploit the pin on f6."
+          }
+        },
+        {
+          "fen": "4k3/pp3ppp/4b3/8/5P2/8/PP4PP/4R1K1 w - - 0 1",
+          "prompt": "White to move. Attack the pinned piece with a unit of lesser value.",
+          "solution": ["f5"],
+          "hint": "The e6 bishop cannot move because of your rook on e1. Push a pawn to attack it.",
+          "wrongMoves": {
+            "Rxe6+": "Trading a rook for a bishop and pawn gives up the exchange unnecessarily.",
+            "Kf1": "Bringing the king closer allows Black to play Kd7 and escape the pin."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What makes a pin an absolute pin?",
+          "options": [
+            "The pinned piece shields the king, so moving it is illegal.",
+            "The pinned piece is defended by two pawns.",
+            "The pinning piece is always a rook on an open file."
+          ],
+          "correctIndex": 0,
+          "explanation": "Moving a piece in an absolute pin would leave your own king in check, which is illegal under chess rules."
+        },
+        {
+          "question": "What is the best general rule when you have pinned an opponent's piece?",
+          "options": [
+            "Trade off your pinning piece immediately.",
+            "Attack the pinned piece again with another piece or pawn.",
+            "Retreat your other pieces to defend your back rank."
+          ],
+          "correctIndex": 1,
+          "explanation": "A pinned piece cannot escape, so piling more attackers onto it—especially a pawn—often wins material."
+        },
+        {
+          "question": "Why can a bishop not safely pin an undefended queen to a king?",
+          "options": [
+            "Queens are immune to diagonal attacks.",
+            "A bishop can only pin knights and rooks.",
+            "The queen moves diagonally too and can simply capture the bishop."
+          ],
+          "correctIndex": 2,
+          "explanation": "To pin a queen with a bishop, the bishop must be defended—otherwise the queen captures the pinning bishop."
+        }
+      ]
+    },
+    {
+      "id": "forks",
+      "title": "Deadly Knight, Pawn & Queen Forks",
+      "summary": "Spot double attacks where one piece threatens two targets at once, forcing material gain.",
+      "watch": {
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "moves": [
+          {
+            "move": "Ng5",
+            "coach": "White aims both the knight and the c4 bishop at Black's vulnerable f7 square."
+          },
+          {
+            "move": "d5",
+            "coach": "Black blocks the bishop's diagonal, trying to shut down the attack on f7."
+          },
+          {
+            "move": "exd5",
+            "coach": "White captures in the center, opening lines toward the black king."
+          },
+          {
+            "move": "Nxd5",
+            "coach": "Black recaptures, leaving f7 defended only by the king."
+          },
+          {
+            "move": "Nxf7",
+            "coach": "A classic knight fork! White simultaneously attacks Black's queen on d8 and rook on h8."
+          },
+          {
+            "move": "Kxf7",
+            "coach": "Black is forced to take the knight, walking straight into a fierce counterattack on d5."
+          }
+        ]
+      },
+      "try": [
+        {
+          "fen": "6k1/p4ppp/2q5/5N2/8/8/PP3PPP/6K1 w - - 0 1",
+          "prompt": "White to move. Deliver a royal fork to win Black's queen.",
+          "solution": ["Ne7+"],
+          "hint": "Find a square where your knight checks the g8 king and attacks the c6 queen together.",
+          "wrongMoves": {
+            "Nh6+": "Watch out—the g7 pawn captures on h6 immediately.",
+            "Nd4": "Attacking the queen without check lets Black escape with Qd5 or Qc1+."
+          }
+        },
+        {
+          "fen": "2r3k1/pp3ppp/8/3n1b2/8/4P3/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "White to move. Use a pawn fork to win a minor piece.",
+          "solution": ["e4"],
+          "hint": "Push the e-pawn to attack both the knight on d5 and the bishop on f5.",
+          "wrongMoves": {
+            "Re2": "Passive rook moves waste the tempo and let Black untangle both pieces.",
+            "Kf1": "Activating the king is slow—look for a pawn advance that attacks two pieces at once."
+          }
+        },
+        {
+          "fen": "r5k1/6pp/p4p2/8/8/8/PP3PPP/3Q2K1 w - - 0 1",
+          "prompt": "White to move. Check the king and win the rook on a8.",
+          "solution": ["Qd5+"],
+          "hint": "Place your queen on a central square that hits g8 and a8 along diagonals.",
+          "wrongMoves": {
+            "Qd8+": "Careful—the rook on a8 guards the eighth rank and captures your queen.",
+            "Qa4": "This misses the double attack; use the central d5 square instead."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why are knights especially tricky forking pieces?",
+          "options": [
+            "They can attack orthogonally and diagonally at the same time.",
+            "Their L-shaped jump cannot be blocked, and no other piece moves like a knight.",
+            "They can capture two pieces on the same turn."
+          ],
+          "correctIndex": 1,
+          "explanation": "A knight's attack cannot be interposed, and a forked queen or rook cannot capture the knight back along the same line."
+        },
+        {
+          "question": "When is a fork even stronger than usual?",
+          "options": [
+            "When one of the two targets is the opponent's king (a fork with check).",
+            "When both targets are defended by pawns.",
+            "When it happens on the edge of the board."
+          ],
+          "correctIndex": 0,
+          "explanation": "When a fork includes check, the opponent must answer the check first and cannot save the second target."
+        },
+        {
+          "question": "In the pawn fork puzzle (1.e4), why could Black not safely capture 1...Bxe4?",
+          "options": [
+            "Bishops cannot capture pawns on dark squares.",
+            "White's rook on e1 defended the e4 square as soon as the pawn moved.",
+            "Capturing on e4 would put Black in check."
+          ],
+          "correctIndex": 1,
+          "explanation": "Advancing the e3 pawn to e4 unblocked White's rook on e1, leaving e4 fully defended."
+        }
+      ]
+    },
+    {
+      "id": "back-rank-mistakes",
+      "title": "Back-Rank Mistakes & Deflection",
+      "summary": "Recognize trapped kings behind unmoved castling pawns and punish overloaded back-rank defenders.",
+      "watch": {
+        "fen": "3r2k1/4qppp/p7/8/8/8/2Q2PPP/3R2K1 w - - 0 1",
+        "moves": [
+          {
+            "move": "Qd2",
+            "coach": "White stacks queen and rook on the d-file, aiming straight at Black's back rank."
+          },
+          {
+            "move": "a5",
+            "coach": "Black pushes on the queenside instead of making luft with h6 or g6—a fatal oversight."
+          },
+          {
+            "move": "Qxd8+",
+            "coach": "White sacrifices the queen to deflect Black's only remaining defender off the back rank."
+          },
+          {
+            "move": "Qxd8",
+            "coach": "Black is forced to recapture with the queen, leaving the eighth rank wide open."
+          },
+          {
+            "move": "Rxd8#",
+            "coach": "Checkmate! With f7, g7, and h7 blocking every escape square, the king has nowhere to run."
+          }
+        ]
+      },
+      "try": [
+        {
+          "fen": "6k1/p4ppp/8/8/8/8/Pr3PPP/2R3K1 w - - 0 1",
+          "prompt": "White to move. Punish Black's unguarded back rank immediately.",
+          "solution": ["Rc8#"],
+          "hint": "Black's rook wandered down to b2 and left the eighth rank empty.",
+          "wrongMoves": {
+            "Rd1": "Moving to the d-file wastes a turn and lets Black defend with Rb8 or create luft.",
+            "h3": "Giving your own king luft is cautious, but you have checkmate right now."
+          }
+        },
+        {
+          "fen": "3r2k1/ppq2ppp/8/8/3Q4/8/PP3PPP/3R2K1 w - - 0 1",
+          "prompt": "White to move. Force a back-rank checkmate in two moves.",
+          "solution": ["Qxd8+", "Qxd8", "Rxd8#"],
+          "hint": "Black's queen on c7 and rook on d8 both guard the back rank, but you can sacrifice the queen first.",
+          "wrongMoves": {
+            "Qe4": "Moving the queen off the d-file misses the deflection and lets Black escape with h6.",
+            "Qxa7": "Grabbing a pawn takes your queen off the d-file and lets Black shore up the back rank."
+          }
+        },
+        {
+          "fen": "2r3k1/pp3ppp/8/3q4/8/1Q6/PP3PPP/2R3K1 w - - 0 1",
+          "prompt": "White to move. Avoid the decoy trap and win on the back rank.",
+          "solution": ["Rxc8+", "Qd8", "Rxd8#"],
+          "hint": "Do not get greedy with the d5 queen—check Black's back rank first.",
+          "wrongMoves": {
+            "Qxd5": "Trap! Your queen leaves the back rank undefended, and Black plays Rxc1# checkmate.",
+            "h3": "Making luft is safe, but White can force checkmate on the c-file right now."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does 'luft' mean in chess?",
+          "options": [
+            "Doubling two rooks on an open center file.",
+            "Pushing a pawn in front of a castled king (such as h3 or g3) to create an escape square.",
+            "Sacrificing a knight to open the h-file."
+          ],
+          "correctIndex": 1,
+          "explanation": "Luft (German for 'air') gives a castled king an escape square so it cannot be checkmated on the back rank."
+        },
+        {
+          "question": "Why did 1.Qxd5 lose in the third puzzle?",
+          "options": [
+            "Black's king was able to capture the queen.",
+            "White's queen was pinned to the rook.",
+            "White's back rank was also unguarded, allowing Black to deliver Rxc1#."
+          ],
+          "correctIndex": 2,
+          "explanation": "Always check your own back-rank safety before moving a defender away—Black's rook on c8 was ready to strike c1."
+        },
+        {
+          "question": "When your opponent has one defender guarding a back-rank rook, how do you often break through?",
+          "options": [
+            "Deflect or overload that defender by capturing on the back rank with the higher-value piece first.",
+            "Trade all pawns on the queenside.",
+            "Move your king to the center of the board."
+          ],
+          "correctIndex": 0,
+          "explanation": "Capturing first with your queen forces their defender to recapture, clearing the back rank for your rook to deliver checkmate."
+        }
+      ]
+    }
+  ]
+}

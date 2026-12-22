@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChessAcademy Content — Lesson Pack Index</title>
+    <meta
+      name="description"
+      content="Static repository and read-only lesson browser for ChessAcademy tactical lesson packs."
+    />
+    <meta property="og:title" content="ChessAcademy Content — Lesson Pack Index" />
+    <meta
+      property="og:description"
+      content="Static repository and read-only lesson browser for ChessAcademy tactical lesson packs."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #1a1917;
+        --surface: #22201d;
+        --surface-elevated: #292622;
+        --border: rgba(243, 239, 230, 0.1);
+        --border-subtle: rgba(243, 239, 230, 0.06);
+        --text: #f3efe6;
+        --muted: #a69f93;
+        --accent: #8cc16a;
+        --accent-soft: rgba(140, 193, 106, 0.12);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        letter-spacing: 0.005em;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Top bar: 3-zone contract */
+      .topbar {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        min-height: 64px;
+      }
+
+      .brand {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .topbar-action {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--bg);
+        background: var(--accent);
+        padding: 8px 16px;
+        border-radius: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: opacity 150ms ease;
+      }
+
+      .topbar-action:hover {
+        opacity: 0.9;
+      }
+
+      /* Intro */
+      .intro {
+        padding: 40px 0 28px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .intro h1 {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        font-weight: 600;
+        line-height: 1.2;
+        margin: 0 0 8px;
+        text-wrap: balance;
+      }
+
+      .intro p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 62ch;
+      }
+
+      /* Two-column workspace */
+      .workspace {
+        display: grid;
+        grid-template-columns: 350px minmax(0, 1fr);
+        gap: 32px;
+        padding: 28px 0 64px;
+        align-items: start;
+      }
+
+      /* Left directory */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .pack-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px;
+      }
+
+      .pack-title {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.12rem;
+        font-weight: 600;
+        margin: 0 0 4px;
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pack-desc {
+        margin: 10px 0 14px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .pack-hash {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--muted);
+        margin-bottom: 14px;
+        word-break: break-all;
+      }
+
+      .lesson-list {
+        list-style: none;
+        margin: 0;
+        padding: 10px 0 0;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .lesson-btn {
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .lesson-btn:hover {
+        background: var(--surface-elevated);
+      }
+
+      .lesson-btn[aria-current="true"] {
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .lesson-index {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .lesson-btn[aria-current="true"] .lesson-index {
+        color: var(--accent);
+      }
+
+      /* Right lesson preview */
+      .preview {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 28px 32px;
+      }
+
+      .preview-header {
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .preview-header h2 {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.65rem;
+        font-weight: 600;
+        line-height: 1.25;
+        margin: 6px 0 10px;
+        text-wrap: balance;
+      }
+
+      .preview-summary {
+        margin: 0;
+        color: var(--muted);
+        max-width: 66ch;
+      }
+
+      .section {
+        padding-top: 28px;
+        margin-top: 28px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .section-title {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin: 0 0 14px;
+      }
+
+      .fen-line {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        color: var(--muted);
+        background: var(--bg);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin: 0 0 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .move-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .move-item {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 14px;
+        padding: 10px 12px;
+        background: var(--surface-elevated);
+        border-radius: 6px;
+      }
+
+      .move-san {
+        font-family: var(--mono);
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .item-block {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .item-block:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .item-heading {
+        font-weight: 600;
+        margin: 0 0 10px;
+      }
+
+      .kv-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.9rem;
+        margin: 10px 0 0;
+      }
+
+      .kv-label {
+        color: var(--muted);
+        margin-right: 6px;
+      }
+
+      .mono-inline {
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        color: var(--accent);
+      }
+
+      .option-list {
+        list-style: none;
+        margin: 8px 0 10px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .option-item {
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: var(--surface-elevated);
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .option-correct {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .state-msg {
+        padding: 32px;
+        color: var(--muted);
+        text-align: center;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 24px 0 36px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      @media (max-width: 860px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .preview {
+          padding: 20px;
+        }
+        .move-item {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="./" class="brand">ChessAcademy Content</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#catalog">Catalog</a>
+          <a href="schema/README.md">Schema</a>
+          <a href="manifest.json">Manifest</a>
+        </nav>
+        <a href="manifest.json" class="topbar-action">View manifest.json</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <h1>Lesson Pack Index</h1>
+        <p>
+          Static repository of ChessAcademy tactical packs. Select any lesson below for a read-only preview of its watch sequence, puzzles, and quiz.
+        </p>
+      </section>
+
+      <section id="catalog" class="workspace" aria-live="polite">
+        <aside id="pack-list" class="sidebar">
+          <div class="state-msg">Loading manifest.json…</div>
+        </aside>
+        <article id="lesson-preview" class="preview">
+          <div class="state-msg">Select a lesson to inspect its content.</div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <span>ChessAcademy Content · Schema v1</span>
+      <span>Static JSON packs validated via python-chess</span>
+    </footer>
+
+    <script>
+      (function () {
+        const packListEl = document.getElementById("pack-list");
+        const previewEl = document.getElementById("lesson-preview");
+        const packCache = new Map();
+        let activeSelection = { packId: null, lessonId: null };
+
+        function formatBytes(bytes) {
+          if (typeof bytes !== "number") return "—";
+          if (bytes < 1024) return bytes + " B";
+          return (bytes / 1024).toFixed(1) + " KB";
+        }
+
+        function esc(value) {
+          return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        async function loadPack(packMeta) {
+          if (packCache.has(packMeta.id)) return packCache.get(packMeta.id);
+          const res = await fetch(packMeta.file);
+          if (!res.ok) throw new Error("Failed to load " + packMeta.file);
+          const data = await res.json();
+          packCache.set(packMeta.id, data);
+          return data;
+        }
+
+        function renderSidebar(manifest) {
+          if (!manifest.packs || manifest.packs.length === 0) {
+            packListEl.innerHTML = '<div class="state-msg">No packs found in manifest.json.</div>';
+            return;
+          }
+
+          packListEl.innerHTML = manifest.packs
+            .map((pack) => {
+              const lessons = Array.isArray(pack.lessons) ? pack.lessons : [];
+              const shortHash = pack.sha256 ? pack.sha256.slice(0, 12) + "…" : "—";
+              const lessonRows = lessons
+                .map((lesson, index) => {
+                  const isCurrent =
+                    activeSelection.packId === pack.id && activeSelection.lessonId === lesson.id;
+                  return (
+                    '<li>' +
+                    '<button type="button" class="lesson-btn" data-pack="' +
+                    esc(pack.id) +
+                    '" data-lesson="' +
+                    esc(lesson.id) +
+                    '" aria-current="' +
+                    (isCurrent ? "true" : "false") +
+                    '">' +
+                    '<span class="lesson-index">' +
+                    String(index + 1).padStart(2, "0") +
+                    ".</span>" +
+                    "<span>" +
+                    esc(lesson.title) +
+                    "</span>" +
+                    "</button>" +
+                    "</li>"
+                  );
+                })
+                .join("");
+
+              return (
+                '<div class="pack-card">' +
+                '<h2 class="pack-title">' +
+                esc(pack.title) +
+                "</h2>" +
+                '<div class="meta-line">' +
+                "<span>" +
+                esc(pack.level) +
+                "</span>" +
+                '<span aria-hidden="true">·</span>' +
+                "<span>" +
+                esc(pack.lessonCount ?? lessons.length) +
+                " lessons</span>" +
+                '<span aria-hidden="true">·</span>' +
+                "<span>" +
+                esc(formatBytes(pack.size)) +
+                "</span>" +
+                "</div>" +
+                '<p class="pack-desc">' +
+                esc(pack.description || "") +
+                "</p>" +
+                '<div class="pack-hash" title="' +
+                esc(pack.sha256 || "") +
+                '">sha256: ' +
+                esc(shortHash) +
+                "</div>" +
+                '<ul class="lesson-list">' +
+                lessonRows +
+                "</ul>" +
+                "</div>"
+              );
+            })
+            .join("");
+
+          packListEl.querySelectorAll(".lesson-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const packId = btn.getAttribute("data-pack");
+              const lessonId = btn.getAttribute("data-lesson");
+              const packMeta = manifest.packs.find((p) => p.id === packId);
+              if (packMeta) selectLesson(manifest, packMeta, lessonId);
+            });
+          });
+        }
+
+        function renderLessonPreview(packMeta, lesson) {
+          const watchMoves = (lesson.watch && lesson.watch.moves ? lesson.watch.moves : [])
+            .map((step, i) => {
+              const moveNum = Math.floor(i / 2) + 1;
+              const prefix = i % 2 === 0 ? moveNum + ". " : moveNum + "... ";
+              return (
+                '<li class="move-item">' +
+                '<span class="move-san">' +
+                esc(prefix + step.move) +
+                "</span>" +
+                "<span>" +
+                esc(step.coach) +
+                "</span>" +
+                "</li>"
+              );
+            })
+            .join("");
+
+          const tryBlocks = (lesson.try || [])
+            .map((puzzle, i) => {
+              const wrongLines = Object.entries(puzzle.wrongMoves || {})
+                .map(
+                  ([move, msg]) =>
+                    '<div><span class="mono-inline">' +
+                    esc(move) +
+                    ":</span> " +
+                    esc(msg) +
+                    "</div>"
+                )
+                .join("");
+
+              return (
+                '<div class="item-block">' +
+                '<p class="item-heading">Puzzle ' +
+                (i + 1) +
+                ": " +
+                esc(puzzle.prompt) +
+                "</p>" +
+                '<div class="fen-line">FEN: ' +
+                esc(puzzle.fen) +
+                "</div>" +
+                '<div class="kv-list">' +
+                '<div><span class="kv-label">Solution:</span><span class="mono-inline">' +
+                esc((puzzle.solution || []).join(" ")) +
+                "</span></div>" +
+                '<div><span class="kv-label">Hint:</span>' +
+                esc(puzzle.hint) +
+                "</div>" +
+                wrongLines +
+                "</div>" +
+                "</div>"
+              );
+            })
+            .join("");
+
+          const quizBlocks = (lesson.quiz || [])
+            .map((q, i) => {
+              const opts = (q.options || [])
+                .map((opt, idx) => {
+                  const isCorrect = idx === q.correctIndex;
+                  return (
+                    '<li class="option-item">' +
+                    "<span>" +
+                    esc(opt) +
+                    "</span>" +
+                    (isCorrect ? '<span class="option-correct">Correct</span>' : "") +
+                    "</li>"
+                  );
+                })
+                .join("");
+
+              return (
+                '<div class="item-block">' +
+                '<p class="item-heading">Q' +
+                (i + 1) +
+                ". " +
+                esc(q.question) +
+                "</p>" +
+                '<ul class="option-list">' +
+                opts +
+                "</ul>" +
+                '<div class="kv-list"><div><span class="kv-label">Explanation:</span>' +
+                esc(q.explanation) +
+                "</div></div>" +
+                "</div>"
+              );
+            })
+            .join("");
+
+          previewEl.innerHTML =
+            '<div class="preview-header">' +
+            '<div class="meta-line">' +
+            "<span>" +
+            esc(packMeta.title) +
+            "</span>" +
+            '<span aria-hidden="true">·</span>' +
+            "<span>" +
+            esc(packMeta.level) +
+            "</span>" +
+            '<span aria-hidden="true">·</span>' +
+            "<span>" +
+            esc(formatBytes(packMeta.size)) +
+            "</span>" +
+            "</div>" +
+            "<h2>" +
+            esc(lesson.title) +
+            "</h2>" +
+            '<p class="preview-summary">' +
+            esc(lesson.summary) +
+            "</p>" +
+            "</div>" +
+            '<div class="section">' +
+            '<h3 class="section-title">Watch Step</h3>' +
+            '<div class="fen-line">FEN: ' +
+            esc(lesson.watch ? lesson.watch.fen : "") +
+            "</div>" +
+            '<ol class="move-list">' +
+            watchMoves +
+            "</ol>" +
+            "</div>" +
+            '<div class="section">' +
+            '<h3 class="section-title">Try Puzzles</h3>' +
+            tryBlocks +
+            "</div>" +
+            '<div class="section">' +
+            '<h3 class="section-title">Quiz</h3>' +
+            quizBlocks +
+            "</div>";
+        }
+
+        async function selectLesson(manifest, packMeta, lessonId) {
+          activeSelection = { packId: packMeta.id, lessonId };
+          renderSidebar(manifest);
+          previewEl.innerHTML = '<div class="state-msg">Loading lesson…</div>';
+          try {
+            const packData = await loadPack(packMeta);
+            const lesson = (packData.lessons || []).find((l) => l.id === lessonId);
+            if (!lesson) {
+              previewEl.innerHTML = '<div class="state-msg">Lesson not found in pack.</div>';
+              return;
+            }
+            renderLessonPreview(packMeta, lesson);
+          } catch (err) {
+            previewEl.innerHTML =
+              '<div class="state-msg">Could not load lesson pack: ' + esc(err.message) + "</div>";
+          }
+        }
+
+        async function init() {
+          try {
+            const res = await fetch("manifest.json");
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const manifest = await res.json();
+            renderSidebar(manifest);
+            const firstPack = manifest.packs && manifest.packs[0];
+            const firstLesson = firstPack && firstPack.lessons && firstPack.lessons[0];
+            if (firstPack && firstLesson) {
+              await selectLesson(manifest, firstPack, firstLesson.id);
+            }
+          } catch (err) {
+            packListEl.innerHTML =
+              '<div class="state-msg">Failed to load manifest.json (' + esc(err.message) + ").</div>";
+          }
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
