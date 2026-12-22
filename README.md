@@ -1,19 +1,19 @@
-# chessacademy-content
+# chessplay-content
 
-Static content repository for **ChessAcademy** lesson packs, validated with `python-chess` and published as plain JSON files alongside a read-only catalog page.
+Static content repository for **ChessPlay** lesson packs, validated with `python-chess` and published as plain JSON files alongside a read-only catalog page.
 
-## Link to Paste in ChessAcademy
+## Link to Paste in ChessPlay
 
-Once GitHub Pages is enabled, copy this link into your ChessAcademy app (replace `<your-github-username>` with your GitHub username):
+Once GitHub Pages is enabled, copy this link into your ChessPlay app (replace `<your-github-username>` with your GitHub username):
 
 ```text
-https://<your-github-username>.github.io/chessacademy-content/manifest.json
+https://<your-github-username>.github.io/chessplay-content/manifest.json
 ```
 
 Website preview URL:
 
 ```text
-https://<your-github-username>.github.io/chessacademy-content/
+https://<your-github-username>.github.io/chessplay-content/
 ```
 
 ## Structure

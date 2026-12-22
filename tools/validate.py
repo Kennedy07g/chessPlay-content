@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate all ChessAcademy lesson packs and update manifest.json."""
+"""Validate all ChessPlay lesson packs and update manifest.json."""
 
 import hashlib
 import json

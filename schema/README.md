@@ -1,4 +1,4 @@
-# ChessAcademy Content Pack Schema (v1)
+# ChessPlay Content Pack Schema (v1)
 
 Each pack is a single JSON file placed inside `packs/` (for example, `packs/intermediate-1.json`). After adding or editing a pack, run `python tools/validate.py` to verify all chess positions, moves, and fields, and to update `manifest.json`.
 
